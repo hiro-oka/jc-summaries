@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>🫗 血漿交換 Home</title>
+<style>
+:root{
+  --ink:#16232c; --muted:#5b6b76; --faint:#8595a0;
+  --paper:#ffffff; --panel:#f5f8f9; --panel2:#eef4f5; --line:#dde6ea;
+  --teal:#0f6e7d; --teal-ink:#0b5661; --teal-tint:#e7f2f3;
+  --red:#c0392b; --red-tint:#fbecea; --amber:#b06a00;
+  --shadow:0 1px 2px rgba(20,40,50,.05),0 6px 24px rgba(20,40,50,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#e6edf1; --muted:#9fb0ba; --faint:#7c8d97;
+  --paper:#0e1720; --panel:#14212b; --panel2:#182833; --line:#263844;
+  --teal:#4bb3c4; --teal-ink:#8fd4de; --teal-tint:#122a30;
+  --red:#ff7a6b; --red-tint:#2b1815; --amber:#e0a250;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 30px rgba(0,0,0,.35);
+}}
+:root[data-theme="light"]{
+  --ink:#16232c; --muted:#5b6b76; --faint:#8595a0;
+  --paper:#ffffff; --panel:#f5f8f9; --panel2:#eef4f5; --line:#dde6ea;
+  --teal:#0f6e7d; --teal-ink:#0b5661; --teal-tint:#e7f2f3;
+  --red:#c0392b; --red-tint:#fbecea; --amber:#b06a00;
+}
+:root[data-theme="dark"]{
+  --ink:#e6edf1; --muted:#9fb0ba; --faint:#7c8d97;
+  --paper:#0e1720; --panel:#14212b; --panel2:#182833; --line:#263844;
+  --teal:#4bb3c4; --teal-ink:#8fd4de; --teal-tint:#122a30;
+  --red:#ff7a6b; --red-tint:#2b1815; --amber:#e0a250;
+}
+*{box-sizing:border-box}
+/* ── 文字と余白の基準（2026-10-27 本人指示「余白とフォントをこのくらいに」）──
+   本人は Chrome でこのページを 125% に拡大して読んでいた（Chrome の拡大率設定で確認）。
+   100% で開いても同じ見た目になるよう、寸法はすべて rem（＝下の html の文字サイズ）で書き、
+   広い画面では基準を 16.5px×1.25＝20.5px にする。旧 px 値 ÷ 16.5 が rem 値。
+   ボタン類（📄 PDF・表示切替・jc_share.py のツールバー）は横に px で並べているので px のまま。 */
+html{font-size:16.5px}
+@media (min-width:900px){html{font-size:18px}}
+@media (min-width:1200px){html{font-size:20.5px}}
+@media (max-width:640px){html{font-size:16px}}
+.jc{
+  --gothic:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP","Meiryo",system-ui,sans-serif;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  font-family:var(--gothic);
+  color:var(--ink); background:var(--paper);
+  line-height:1.85; font-size:1rem; letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  font-feature-settings:"palt" 1;
+}
+.jc .wrap{max-width:46.06rem;margin:0 auto;padding:0 1.333rem 5.818rem}
+.jc ::selection{background:var(--teal-tint)}
+
+/* ヘッダ */
+.jc header.masthead{max-width:46.06rem;margin:0 auto;padding:2.909rem 1.333rem 1.576rem}
+.jc .eyebrow{font-family:var(--mincho);font-size:.788rem;letter-spacing:.22em;color:var(--teal-ink);
+  text-transform:none;margin:0 0 .848rem;font-weight:600}
+.jc h1.title{font-size:1.818rem;line-height:1.42;font-weight:800;margin:0 0 .364rem;text-wrap:balance;letter-spacing:.005em}
+.jc .subtitle{color:var(--muted);font-size:.909rem;margin:.121rem 0 1.212rem}
+.jc .cite{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:.97rem 0;margin:.364rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.364rem 1.091rem;font-size:.818rem}
+.jc .cite dt{color:var(--faint);font-family:var(--mincho);white-space:nowrap}
+.jc .cite dd{margin:0;color:var(--ink)}
+.jc .cite a{color:var(--teal-ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.jc .cite a:hover{border-color:var(--teal)}
+
+/* 見出し */
+.jc h2{font-size:1.333rem;font-weight:800;line-height:1.4;margin:3.152rem 0 .242rem;padding-top:1.212rem;
+  border-top:2px solid var(--ink);text-wrap:balance}
+.jc h2 .sec-emoji{font-size:1.091rem;opacity:.85;margin-right:.3em}
+.jc h3{font-size:1.091rem;font-weight:750;margin:2.061rem 0 .364rem;color:var(--teal-ink);text-wrap:balance}
+.jc h4{font-size:.909rem;font-weight:700;margin:1.455rem 0 .242rem;
+  padding-left:.667rem;border-left:3px solid var(--teal)}
+.jc p{margin:.727rem 0}
+.jc strong{font-weight:700}
+.jc mark.hl{background:none;color:var(--red);font-weight:700;padding:0}
+.jc code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em;
+  background:var(--panel2);padding:.08em .4em;border-radius:4px}
+.jc .wl{color:var(--teal-ink);font-weight:500;
+  border-bottom:1px dotted var(--faint);cursor:default}
+
+/* リスト */
+.jc ul,.jc ol{margin:.727rem 0;padding-left:1.35em}
+.jc li{margin:.303rem 0}
+.jc ul{list-style:none;padding-left:1.2em}
+.jc ul>li{position:relative}
+.jc ul>li::before{content:"";position:absolute;left:-1.05em;top:.72em;
+  width:.364rem;height:.364rem;border-radius:50%;background:var(--teal)}
+.jc ol{counter-reset:n;list-style:none;padding-left:0}
+.jc ol>li{counter-increment:n;position:relative;padding-left:2.2em;margin:.545rem 0}
+.jc ol>li::before{content:counter(n);position:absolute;left:0;top:.1em;
+  width:1.6em;height:1.6em;display:grid;place-items:center;
+  font-family:var(--mincho);font-size:.788rem;font-weight:700;color:#fff;
+  background:var(--teal);border-radius:50%;font-variant-numeric:tabular-nums}
+
+/* 表 */
+.jc .tw{overflow-x:auto;margin:1.091rem 0;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.jc table{border-collapse:collapse;width:100%;font-size:.818rem;line-height:1.7}
+.jc th,.jc td{text-align:left;padding:.606rem .788rem;border-bottom:1px solid var(--line);
+  vertical-align:top;font-variant-numeric:tabular-nums}
+.jc thead th{background:var(--panel2);color:var(--ink);font-weight:700;font-size:.758rem;
+  position:sticky;top:0;white-space:nowrap}
+.jc tbody tr:last-child td{border-bottom:none}
+.jc tbody tr:hover{background:var(--panel)}
+.jc td:first-child{font-weight:600;color:var(--teal-ink)}
+
+/* コールアウト */
+.jc .call{margin:1.212rem 0;border-radius:12px;padding:.97rem 1.091rem;background:var(--panel);
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.jc .call .lab{font-family:var(--mincho);font-size:.727rem;letter-spacing:.14em;font-weight:700;
+  display:inline-block;margin:0 0 .485rem;color:var(--teal-ink)}
+.jc .call>:first-child{margin-top:0}.jc .call>:last-child{margin-bottom:0}
+.jc .call p{margin:.485rem 0}
+.jc .call.warning{background:var(--red-tint);border-color:transparent;border-left:4px solid var(--red)}
+.jc .call.warning .lab{color:var(--red)}
+.jc .call.abstract{background:var(--teal-tint);border-color:transparent;border-left:4px solid var(--teal)}
+.jc .call.example{background:var(--teal-tint);border-color:transparent;border-left:4px solid var(--teal)}
+.jc .call.success{background:linear-gradient(180deg,var(--teal-tint),transparent);
+  border:1px solid var(--teal);border-left:4px solid var(--teal)}
+.jc .call.success .lab{color:var(--teal-ink)}
+.jc .call.note{background:var(--panel);border-left:4px solid var(--faint)}
+.jc .call.note .lab{color:var(--faint)}
+.jc .call.quote{background:var(--panel);border-left:4px solid var(--teal-ink);font-size:.818rem}
+.jc .call.tip .lab{color:var(--teal)}
+
+.jc hr.rule{border:none;border-top:1px solid var(--line);margin:2.061rem 0}
+.jc .mermaid{margin:1.091rem 0;text-align:center}
+.jc figure.origfig{margin:1.333rem 0 .606rem;padding:.727rem .727rem .606rem;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px}
+.jc figure.origfig img{width:100%;height:auto;display:block;border-radius:7px;background:#fff;cursor:zoom-in}
+.jc figure.origfig img:hover{outline:2px solid var(--teal)}
+.jc img.flow{cursor:zoom-in}
+/* 図の拡大表示（クリックで原寸に近いサイズ・もう一度クリックか Esc で閉じる） */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,20,26,.88);display:none;
+  align-items:center;justify-content:center;overflow:auto;padding:24px;box-sizing:border-box}
+.lb.on{display:flex}
+.lb img{max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);width:auto;height:auto;
+  background:#fff;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:zoom-out;margin:auto}
+.lb.full{align-items:flex-start;justify-content:flex-start}
+.lb.full img{max-width:none;max-height:none;cursor:zoom-out}
+.lb .lbcap{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;text-align:center;
+  color:#dfe8ec;font-size:12.5px;background:linear-gradient(0deg,rgba(10,20,26,.9),transparent)}
+.lb .lbx{position:fixed;top:12px;right:16px;color:#fff;font-size:26px;line-height:1;cursor:pointer;
+  background:rgba(0,0,0,.35);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+@media print{.lb{display:none!important}}
+/* 📄 PDF ボタン（ページ右上）: ブラウザの印刷ダイアログを開き「PDF に保存」で手元に落とす。URL 末尾 #pdf で自動的に開く */
+.pdf-btn{position:fixed;top:14px;right:14px;z-index:20;font:inherit;font-size:12.5px;font-weight:700;color:#fff;
+  background:var(--teal);border:none;border-radius:20px;padding:7px 15px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.pdf-btn:hover{background:var(--teal-ink)}
+.theme-toggle{right:112px}
+@media print{.pdf-btn{display:none!important}}
+.jc figure.origfig figcaption{margin-top:.545rem;font-size:.758rem;line-height:1.65;color:var(--faint)}
+.jc figure.origfig figcaption .lic{color:var(--teal);font-weight:600}
+.jc .figref{margin:1.091rem 0 -.485rem;padding:.545rem .788rem;border-left:3px solid var(--line);
+  background:var(--panel);border-radius:0 8px 8px 0;font-size:.788rem;color:var(--muted)}
+.jc .figref a{color:var(--teal)}
+@media print{.jc figure.origfig{break-inside:avoid}}
+.jc img.flow{display:block;max-width:100%;height:auto;margin:1.212rem auto;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:.606rem;box-shadow:var(--shadow)}
+
+/* フッタ */
+.jc footer.foot{max-width:46.06rem;margin:2.424rem auto 0;padding:1.333rem;border-top:1px solid var(--line);
+  color:var(--faint);font-size:.758rem;line-height:1.7}
+.theme-toggle{position:fixed;top:14px;right:98px;z-index:20;   /* 📄 PDF ボタン（right:14px）の左隣。以前は right:14px で PDF と重なっていた */
+  font:inherit;font-size:12px;color:var(--muted);background:var(--panel);
+  border:1px solid var(--line);border-radius:20px;padding:6px 13px;cursor:pointer}
+@media (max-width:640px){
+  .jc h1.title{font-size:1.5625rem}.jc h2{font-size:1.25rem}
+  .jc .cite{grid-template-columns:1fr;gap:2px 0}.jc .cite dt{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 印刷／PDF：トグルは隠す・背景色を出す・カードや表・図を改ページで割らない。
+   基準は 11pt（画面の 20.5px を紙に持ち込まない）。本文の列は用紙幅いっぱいに */
+@media print{
+  html{font-size:11pt}
+  /* Mac がダークモードでも紙は明るい配色（print-css-keeps-colors） */
+  :root,:root[data-theme]{--ink:#16232c;--muted:#5b6b76;--faint:#8595a0;--paper:#ffffff;--panel:#f5f8f9;--panel2:#eef4f5;
+    --line:#dde6ea;--teal:#0f6e7d;--teal-ink:#0b5661;--teal-tint:#e7f2f3;--red:#c0392b;--red-tint:#fbecea;--amber:#b06a00}
+  .theme-toggle{display:none!important}
+  .jc{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .jc .wrap,.jc header.masthead,.jc footer.foot{max-width:none}
+  .jc header.masthead{padding-top:6px}
+  .jc h2{break-after:avoid}
+  .jc .call,.jc .tw,.jc img.flow{break-inside:avoid}
+}
+
+/* ── 左固定の目次バー（2026-09-26・お手本は ICU年次レポートの tocify）──
+   wrap_standalone() が h2/h3 から <nav class="toc"> を作り、.jc に has-toc を付ける。
+   ≥900px：左に固定、本文は右へ寄せる。<900px：畳んで左上の「☰ 目次」で開閉（ドロワー）。
+   印刷・#pdf：目次を消して本文を全幅に。
+   2026-10-27：小項目（h3）は最初から全部開いておく（本人指示）。以前は読んでいる節の下だけ開いていた。
+   スクロール位置の強調（.active）と、読んでいる節の親を色で示す（li.open）は残す。 */
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper)}
+.jc.has-toc h2[id],.jc.has-toc h3[id]{scroll-margin-top:18px}
+.jc .toc{position:fixed;top:0;left:0;bottom:0;width:16.485rem;z-index:15;overflow-y:auto;
+  overscroll-behavior:contain;background:var(--panel);border-right:1px solid var(--line);
+  padding:1.576rem .727rem 2.424rem .848rem;font-size:.788rem;line-height:1.55;letter-spacing:0}
+.jc .toc .toc-ttl{font-family:var(--mincho);font-size:.727rem;letter-spacing:.22em;font-weight:700;
+  color:var(--teal-ink);margin:0 0 .242rem .485rem}
+.jc .toc .toc-doc{font-size:.727rem;line-height:1.5;color:var(--muted);margin:0 0 .848rem .485rem;
+  padding-bottom:.727rem;border-bottom:1px solid var(--line)}
+.jc .toc ul{list-style:none;margin:0;padding:0}
+.jc .toc li{margin:0;padding:0}
+.jc .toc li::before{content:none}
+.jc .toc a{display:block;color:var(--ink);text-decoration:none;padding:.303rem .485rem .303rem .606rem;
+  border-radius:0 6px 6px 0;box-shadow:inset 3px 0 0 transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 目次は1行（toc_label が短くし、英字が多くて溢れた分だけここで切る。全文は title） */
+.jc .toc a:hover{background:var(--panel2);color:var(--teal-ink)}
+.jc .toc .t2>a{font-weight:600}
+.jc .toc .t2+.t2{margin-top:.121rem}
+.jc .toc ul.sub{display:block;margin:.061rem 0 .364rem}
+.jc .toc ul.sub a{padding:.182rem .485rem .182rem 1.212rem;font-size:.745rem;color:var(--muted);font-weight:400}
+.jc .toc a.active{background:linear-gradient(90deg,var(--teal-tint),transparent);
+  box-shadow:inset 3px 0 0 var(--teal);color:var(--teal-ink);font-weight:700}
+.jc .toc ul.sub a.active{color:var(--teal-ink)}
+.jc .toc li.open>a:not(.active){color:var(--teal-ink)}
+.toc-btn{display:none;position:fixed;top:14px;left:14px;z-index:25;font:inherit;font-size:12.5px;
+  font-weight:700;color:var(--teal-ink);background:var(--paper);border:1px solid var(--line);
+  border-radius:20px;padding:7px 14px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.toc-scrim{display:none}
+@media (min-width:900px){
+  .jc.has-toc{padding-left:16.485rem}
+}
+@media (max-width:899.98px){
+  .toc-btn{display:block}
+  .jc .toc{width:min(84vw,320px);transform:translateX(-102%);visibility:hidden;
+    transition:transform .2s ease,visibility 0s linear .2s;z-index:40;padding-top:64px;font-size:14px}
+  .jc .toc ul.sub a{font-size:13px}
+  .toc-open .jc .toc{transform:none;visibility:visible;transition:transform .2s ease;
+    box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .toc-open .toc-scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(10,20,26,.45)}
+  .toc-open .toc-btn{z-index:45}
+  .jc.has-toc h2[id],.jc.has-toc h3[id]{scroll-margin-top:62px}
+  .jc.has-toc header.masthead{padding-top:64px}
+}
+@media print{
+  .jc .toc,.toc-btn,.toc-scrim{display:none!important}
+  .jc.has-toc{padding-left:0!important}
+  html{scroll-behavior:auto}
+}
+.pdfmode .jc .toc,.pdfmode .toc-btn,.pdfmode .toc-scrim{display:none!important}
+.pdfmode .jc.has-toc{padding-left:0!important}
+</style>
+</head>
+<body>
+<div class="jcbar"><button class="jcbtn" type="button" onclick="navigator.clipboard.writeText(location.href).then(()=>{var t=this.textContent;this.textContent='✓ コピーしました';setTimeout(()=>{this.textContent=t},1600)})">🔗 リンクをコピー</button></div><style>.jcbar{position:fixed;top:12px;right:196px;z-index:30;display:flex;gap:8px}.jcbar .jcbtn{font:600 13px/1 system-ui,sans-serif;color:#0b5661;background:#e7f2f3;border:1px solid #bcd;border-radius:20px;padding:9px 15px;text-decoration:none;cursor:pointer}.jcbar .jcbtn:hover{background:#d6e9eb}@media (max-width:899.98px){.jcbar{top:auto;bottom:14px;right:14px}.jcbar .jcbtn{box-shadow:0 1px 3px rgba(0,0,0,.2)}}@media print{.jcbar{display:none}}</style>
+
+<button class="toc-btn" type="button" aria-controls="toc" aria-expanded="false">☰ 目次</button>
+<div class="toc-scrim"></div>
+
+<button class="theme-toggle" onclick="var r=document.documentElement;var d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark')">◐ 表示切替</button>
+<div class="jc has-toc">
+<nav class="toc" id="toc" aria-label="目次"><p class="toc-ttl">目次</p><p class="toc-doc">🫗 血漿交換 Home</p><ul><li class="t2"><a href="#sec-1" title="📋 早見表">早見表</a></li><li class="t2"><a href="#sec-2" title="🔬 原理 — 何を・どれだけ・どう抜くか">原理</a><ul class="sub"><li class="t3"><a href="#sec-2-1" title="血漿をどう分けるか — 膜分離と遠心分離">血漿をどう分けるか</a></li><li class="t3"><a href="#sec-2-2" title="何が抜けるか">何が抜けるか</a></li><li class="t3"><a href="#sec-2-3" title="どれだけ交換するか — 推定血漿量と除去効率">どれだけ交換するか</a></li><li class="t3"><a href="#sec-2-4" title="回数と間隔 — IgGの再分布">回数と間隔</a></li><li class="t3"><a href="#sec-2-5" title="置換液 — アルブミンかFFPか">置換液</a></li><li class="t3"><a href="#sec-2-6" title="抗凝固 — クエン酸とヘパリン">抗凝固</a></li><li class="t3"><a href="#sec-2-7" title="バスキュラーアクセス">バスキュラーアクセス</a></li><li class="t3"><a href="#sec-2-8" title="合併症">合併症</a></li><li class="t3"><a href="#sec-2-9" title="薬が抜ける — 「TPEの後に投与する」">薬が抜ける</a></li></ul></li><li class="t2"><a href="#sec-3" title="🧭 適応 — ASFAカテゴリーとICUで出会う疾患">適応</a><ul class="sub"><li class="t3"><a href="#sec-3-1" title="カテゴリーとグレードの読み方">カテゴリーとグレードの読み方</a></li><li class="t3"><a href="#sec-3-2" title="TTP — 疑った時点で始める">TTP</a></li><li class="t3"><a href="#sec-3-3" title="ギラン・バレー症候群と重症筋無力症クリーゼ">ギラン・バレー症候群と重症筋無力…</a></li><li class="t3"><a href="#sec-3-4" title="自己免疫性脳炎">自己免疫性脳炎</a></li><li class="t3"><a href="#sec-3-5" title="ANCA関連血管炎・抗GBM病・びまん性肺胞出血">ANCA関連血管炎・抗GBM病</a></li><li class="t3"><a href="#sec-3-6" title="急性肝不全とACLF — 高用量血漿交換">急性肝不全とACLF</a></li><li class="t3"><a href="#sec-3-7" title="敗血症・敗血症性ショック — まだ研究段階">敗血症・敗血症性ショック</a></li><li class="t3"><a href="#sec-3-8" title="その他の適応 — 中毒・過粘稠度・甲状腺クリーゼ・HITなど">その他の適応</a></li></ul></li><li class="t2"><a href="#sec-4" title="🛠️ 実際の処方と管理">実際の処方と管理</a><ul class="sub"><li class="t3"><a href="#sec-4-1" title="依頼の前に — 6項目のチェックリスト">依頼の前に</a></li><li class="t3"><a href="#sec-4-2" title="1回の処方を組み立てる">1回の処方を組み立てる</a></li><li class="t3"><a href="#sec-4-3" title="TPEの日の薬">TPEの日の薬</a></li><li class="t3"><a href="#sec-4-4" title="モニタリングと終了">モニタリングと終了</a></li></ul></li><li class="t2"><a href="#sec-5" title="⚠️ 落とし穴">落とし穴</a></li><li class="t2"><a href="#sec-6" title="🕳️ 収載文献に材料が薄いところ">収載文献に材料が薄いところ</a></li><li class="t2"><a href="#sec-7" title="🏥 院内で決まっていること">院内で決まっていること</a></li><li class="t2"><a href="#sec-8" title="📌 まずこの5本">まずこの5本</a></li></ul></nav>
+<header class="masthead">
+  <p class="eyebrow">聖路加国際病院 ICU ｜ ジャーナルクラブ</p>
+  <h1 class="title">🫗 血漿交換 Home</h1>
+  <dl class="cite"></dl>
+</header>
+<div class="wrap">
+<div class="call example"><span class="lab">聖路加ICUでの実践</span>
+<p>🎓 教材（公開版・クリックでブラウザが開く） 🎓 教育用HTML：[血漿交換（TPE）](https://hiro-oka.github.io/icu-masterclass/resident-plasma-exchange/) ／ 📄 [PDF](https://pub-55a7296349f74718aec30c96f7e2f043.r2.dev/resident-plasma-exchange/resident-plasma-exchange.pdf) 📝 エグゼクティブサマリー：未作成 🎞 スライド：未作成（講義が決まったテーマから作る）</p>
+</div>
+<p>治療的血漿交換（TPE：therapeutic plasma exchange）の原理と適応を1本にまとめた入口です。前半は「何を・どれだけ・どう抜くか」（分離方式・交換量・置換液・抗凝固・合併症・薬剤除去）、後半はICUで出会う適応（TTP・ギラン・バレー症候群・重症筋無力症クリーゼ・自己免疫性脳炎・ANCA関連血管炎と抗GBM病・急性肝不全・敗血症・中毒など）を、ASFA第9版のカテゴリーと収載した論文サマリーで並べます。</p>
+<div class="call note"><span class="lab">補足</span>
+<p>出典と守備範囲 中核は3本——<span class="wl">ASFA・JClinApher2026</span>（適応のカテゴリーとグレードの正本。処理量、回数、置換液の詳しい表は<span class="wl">ASFA・JClinApher2023</span>）、<span class="wl">ナラティブレビュー・ICM2022</span>（装置・アクセス・抗凝固・置換液・合併症の正本）、<span class="wl">ナラティブレビュー・CritCare2026</span>（除去の物理と薬剤の正本）。数字と推奨は収載した論文サマリーにあるものを優先し、出典を示しています。出典の付いていない一般的な事実（血漿量の推定式など）は教科書的な目安として書いています。 急性肝不全の診療全体は <span class="wl">肝障害と肝不全</span>、TTP・HITの鑑別は <span class="wl">血液・抗凝固・輸血</span>、CRRTそのものは <span class="wl">AKIと腎代替療法の開始時期</span>、敗血症の血液浄化全般（血液吸着・PMX）は <span class="wl">感染症</span> に任せ、このHomeは「血漿を抜いて置き換える」手技そのものと、その適応判断に絞ります。</p>
+</div>
+<h2 id="sec-1">📋 早見表</h2>
+<p>判断に使う数字だけをまとめます。根拠と例外は本文にあります。カテゴリーとグレードは<span class="wl">ASFA・JClinApher2026</span>、処理量と回数と置換液は<span class="wl">ASFA・JClinApher2023</span>による（第10版で変わった行は ANCA関連血管炎、急性肝不全、敗血症）。</p>
+<p>表1｜ICUで出会う主な適応（ASFA第10版）</p>
+<div class="tw"><table>
+<thead><tr><th>疾患・適応</th><th>カテゴリー／グレード</th><th>1回の処理量</th><th>回数・間隔</th><th>置換液</th><th>ひとこと</th></tr></thead>
+<tbody>
+<tr><td>TTP</td><td>I／1A</td><td>1〜1.5 TPV</td><td>連日。血小板15万以上・LDH正常が2〜3日続くまで</td><td>血漿（または血漿＋アルブミン）</td><td>疑ったら4〜8時間以内に開始。ステロイド＋リツキシマブ／カプラシズマブ</td></tr>
+<tr><td>ギラン・バレー症候群（一次治療）</td><td>I／1A（IAはI／1B）</td><td>1〜1.5 TPV</td><td>10〜14日で5〜6回、隔日〜連日</td><td>アルブミンまたは血漿</td><td>IVIGと同等。発症7日以内の開始を支持</td></tr>
+<tr><td>重症筋無力症（クリーゼ・急性増悪）</td><td>I／1B</td><td>1〜1.5 TPV</td><td>10〜14日で3〜6回</td><td>アルブミン</td><td>効果は3〜6週。免疫抑制を並行</td></tr>
+<tr><td>抗NMDA受容体脳炎</td><td>I／1C</td><td>1〜1.5 TPV</td><td>1〜3週で5〜12回</td><td>アルブミン</td><td>反応は全身性の抗体疾患より遅い</td></tr>
+<tr><td>抗GBM病（DAHあり）</td><td>I／1C</td><td>1〜1.5 TPV</td><td>連日、最大10回程度。最低10〜20日</td><td>アルブミン（DAHでは血漿）</td><td>低い閾値で早く始める</td></tr>
+<tr><td>抗GBM病（透析非依存）</td><td>I／1B</td><td>同上</td><td>同上</td><td>同上</td><td>Cr 5.7以上・透析依存でDAHなしはIII／2B</td></tr>
+<tr><td>ANCA関連血管炎（腎機能の高度の障害か急な悪化か透析、DAH、難治）</td><td>II／1B</td><td>1〜1.5 TPV</td><td>中央値7回・14日</td><td>アルブミン（DAHでは血漿）</td><td>第9版でIIIに下がり、第10版でこの3つに限ってIIに戻った</td></tr>
+<tr><td>急性肝不全（高用量TPE）</td><td>II／1A</td><td>理想体重の15%（1回8〜12 L）</td><td>移植か回復まで連日</td><td>血漿優先</td><td>移植へのブリッジ。第9版のIから下がった</td></tr>
+<tr><td>急性肝不全（標準量TPE）</td><td>II／1B</td><td>1〜2倍</td><td>同上</td><td>同上</td><td>第9版のIIIから上がった。有害事象は高用量より少ない</td></tr>
+<tr><td>敗血症・多臓器不全</td><td>III／2B</td><td>1〜1.5 TPV</td><td>連日</td><td>血漿</td><td>RCTの結果が一貫しない</td></tr>
+<tr><td>敗血症・血小板減少を伴う多臓器不全（TAMOF）</td><td>II／2B</td><td>同上</td><td>同上</td><td>同上</td><td>第10版で分けてIIに上げた。根拠は主に小児の観察研究</td></tr>
+<tr><td>過粘稠度症候群（症候性）</td><td>I／1B</td><td>1〜1.5 TPV</td><td>1〜3回、連日〜隔日</td><td>アルブミンまたは血漿</td><td>1回で粘稠度20〜30%低下</td></tr>
+<tr><td>劇症ウィルソン病</td><td>I／1C</td><td>―</td><td>―</td><td>―</td><td>急性溶血に適応</td></tr>
+<tr><td>破局的抗リン脂質抗体症候群（CAPS）</td><td>I／2C</td><td>―</td><td>―</td><td>―</td><td>―</td></tr>
+<tr><td>甲状腺クリーゼ（症状あり）</td><td>II／2C</td><td>―</td><td>―</td><td>―</td><td>従来治療無効・チオナミド禁忌のとき</td></tr>
+<tr><td>キノコ中毒（アマトキシン）</td><td>II／2C</td><td>1〜2 TPV</td><td>連日、症状消失まで</td><td>アルブミン（AAG結合薬は血漿）</td><td>曝露24〜48時間以内に開始</td></tr>
+<tr><td>薬物過量・咬傷など</td><td>III／2C</td><td>1〜2 TPV</td><td>同上</td><td>同上</td><td>蛋白結合率80%超・Vd 0.2 L/kg未満の薬に限る</td></tr>
+<tr><td>HIT（難治・術前）</td><td>III／2C</td><td>1〜1.5 TPV</td><td>連日または隔日</td><td>アルブミンまたは血漿</td><td>主役は非ヘパリン抗凝固薬</td></tr>
+<tr><td>高トリグリセリド血症性膵炎（重症）</td><td>III／1C</td><td>―</td><td>―</td><td>―</td><td>収載文献に詳しい根拠なし</td></tr>
+<tr><td>造血幹細胞移植後TMA</td><td>III／2C</td><td>1〜1.5 TPV</td><td>連日</td><td>―</td><td>TTPの原理の外挿にすぎない</td></tr>
+</tbody></table></div>
+<p>表2｜処方と管理の数字</p>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>目安</th><th>出典</th></tr></thead>
+<tbody>
+<tr><td>交換量</td><td>推定血漿量の1.0〜1.5倍（PEXIVASは実体重あたり60 mL/kg、高用量TPEは最大12 L）</td><td><span class="wl">ナラティブレビュー・CritCare2026</span></td></tr>
+<tr><td>除去率（血管内にとどまる物質）</td><td>1回目70〜75%、2回目23%、3回目9%の上乗せ。1倍で約6割、1.5倍で約8割</td><td>同上・<span class="wl">PE・DFPP・吸着療法</span></td></tr>
+<tr><td>所要時間</td><td>90〜140分（遠心分離 中央値120分、膜分離 中央値135分）</td><td>同上</td></tr>
+<tr><td>準備時間</td><td>血液型検査30分、FFP解凍15〜30分、装置のセットアップとプライミング11〜23分</td><td>同上</td></tr>
+<tr><td>血流とアクセス</td><td>膜分離は150〜200 mL/分で透析用カテーテル（13.5 Fr級）、遠心分離は50〜120 mL/分で末梢18Gや7 Fr 3内腔CVCでも可。PICCは陰圧でつぶれて不可</td><td><span class="wl">ナラティブレビュー・ICM2022</span></td></tr>
+<tr><td>1回で抜ける抗体</td><td>1.2 TPVでIgG約10 g・IgM約0.3 g</td><td>同上</td></tr>
+<tr><td>抜けやすい薬</td><td>Vd 0.2 L/kg未満かつ蛋白結合率80%超</td><td><span class="wl">ナラティブレビュー・CritCare2026</span>・ASFA</td></tr>
+<tr><td>投与の時刻</td><td>静注薬はTPE直前と施行中を避け、経口薬はTPE前4時間以内を避け、1日1回の薬はTPE後。次のTPEまで24〜36時間空ける研究が多い</td><td>ICM2022</td></tr>
+<tr><td>抗凝固</td><td>ACD-A（クエン酸）が標準（世界の登録で73%）。施行前にイオン化Ca・Mg・Kを測り、Caを予防投与。肝不全では低Ca血症に注意しCa持続投与</td><td>ASFA・ICM2022</td></tr>
+<tr><td>晶質液</td><td>置換量の30%まで。超えると低血圧。使うなら最初に入れる</td><td>ICM2022</td></tr>
+<tr><td>合併症</td><td>有害事象5〜36%、重症患者でカテーテル機能不全32%・出血10%未満、命に関わるもの（アナフィラキシー様反応・重度低血圧）はセッションの1〜2%</td><td>ICM2022</td></tr>
+</tbody></table></div>
+<h2 id="sec-2">🔬 原理 — 何を・どれだけ・どう抜くか</h2>
+<h3 id="sec-2-1">血漿をどう分けるか — 膜分離と遠心分離</h3>
+<p>血漿の分け方は2つあります。膜分離（mTPE）は中空糸膜で分子の大きさにより血漿を濾し分けます。CRRTの回路に組み込めるので、循環が不安定な重症患者で好まれます。遠心分離（cTPE）は比重の差で分けます。血漿の除去率が高く、ふつうは安定した患者に使います（<span class="wl">ナラティブレビュー・CritCare2024</span>）。912件の単施設データでは、所要時間は遠心分離 中央値120分、膜分離 135分でした（<span class="wl">ナラティブレビュー・CritCare2026</span>）。</p>
+<p>ICM 2022の総説によると、違いは効率とアクセスに出ます。遠心分離は血流50〜120 mL/分で回り、血球をHct 80%以上まで濃縮できるので効率が高く、末梢18Gや7 Frの3内腔CVCでも使えます。膜分離は150〜200 mL/分が要り、透析用カテーテル（13.5 Fr級）が前提です。処理した血漿の30〜35%しか抜けないので、同じ量を抜くのに遠心分離の3〜4倍の血漿を処理します。IgGの除去は同等ですが、フィブリノゲンは同等ではありません。合併症の頻度は同程度です。PICCは脱血の陰圧でつぶれるので使えません（<span class="wl">ナラティブレビュー・ICM2022</span>）。</p>
+<p>単純血漿交換（PE）のほかに、分けた血漿をもう1枚の膜で濾してアルブミンを戻す二重濾過血漿交換（DFPP）、カラムで抗体だけを吸着する免疫吸着（IA）があります。DFPPはアルブミンの損失を抑えられますが、アルブミンとIgGは完全には分けられません（<span class="wl">PE・DFPP・吸着療法</span>）。IAは血漿を捨てないので置換液が要りません（ASFA）。</p>
+<h3 id="sec-2-2">何が抜けるか</h3>
+<p>TPEは蛋白ごと血漿を捨てるので、透析では抜けない大きな分子と蛋白結合物質が抜けます。狙うのは、自己抗体（IgG・IgM）、免疫複合体、クリオグロブリン、超巨大vWF、炎症性サイトカイン・DAMPs、蛋白結合性の毒素です（<span class="wl">ナラティブレビュー・CritCare2024</span>）。FFPで置き換えれば、足りない蛋白を同時に補えます。TTPではADAMTS13の補充と自己抗体の除去の両方が治療になります（<span class="wl">エディトリアル・CritCare2018</span>）。急性肝不全では、蛋白結合性・水溶性の毒素を除き、凝固因子を補います（<span class="wl">パイロットRCT・AlimentPharmacolTher2026</span>）。</p>
+<p>TPEで効率よく抜けるのは、同定・測定できる、高分子量、分布容積が小さい（主に血漿中にある）、半減期が長い、代謝回転が遅い、という条件をそろえた物質です（ICM2022）。</p>
+<p>ASFAが新しい適応を認めるときの3条件（McLeod基準）は、そのままベッドサイドの問いになります。①病因物質が血漿中にあるという機序の妥当性、②TPEでその異常が実際に是正されること、③統計だけでなく臨床的に意味のある改善があること（ASFA）。</p>
+<h3 id="sec-2-3">どれだけ交換するか — 推定血漿量と除去効率</h3>
+<p>交換量は「推定血漿量の何倍か」で表します。教科書的な目安は、循環血液量を体重×約70 mL/kgと見積もり、血漿量＝循環血液量×（1−Hct）とする方法です。体重70 kg・Hct 30%なら、循環血液量は約4.9 L、血漿量は約3.4 Lです。正式にはNadler式・Gilcherのrule of fives・Lemmens-Bernstein-Brodsky式などを使いますが、肥満・るいそう・妊娠・体外循環の併存では補正が要ります（ASFA）。</p>
+<p>血管内にしかない物質なら、1回目で70〜75%、2回目で23%、3回目で9%下がると想定されます（<span class="wl">ナラティブレビュー・CritCare2026</span>）。交換量を増やしても除去は指数関数的に頭打ちになり、1倍で約6割、1.5倍で約8割です（<span class="wl">PE・DFPP・吸着療法</span>）。ASFAが大半の適応で1.0〜1.5倍を推奨するのはこのためです。実臨床ではこれが守られておらず、ドイツの三次病院では約1,000件のTPEのうち45%が1.0倍未満でした（<span class="wl">ナラティブレビュー・CritCare2026</span>）。</p>
+<h3 id="sec-2-4">回数と間隔 — IgGの再分布</h3>
+<p>回数を重ねる理由は再分布です。IgMは9割超が血管内にあるので少ない回数で下がりきりますが、IgGは血管内に25〜30%しかなく、1回抜いても血管外から戻ってきます。標準的な1回（1.2 TPV）で抜けるのはIgG約10 g、IgM約0.3 gです。大きな物質が血管外から戻るには数時間〜数日かかるので、1〜1.5倍を超えて1回で大量に交換するより、間隔を空けて繰り返すほうが効率的かもしれない、とされます（<span class="wl">ナラティブレビュー・ICM2022</span>・<span class="wl">PE・DFPP・吸着療法</span>）。そこで隔日〜連日で回数を重ね、その間に戻ってきた分も抜きます。抗体の産生は止まらないので、免疫抑制（ステロイド・シクロホスファミド・リツキシマブ）を並行しないとリバウンドします。重症筋無力症でTPEの効果が3〜6週しか続かないのはこのためです（ASFA）。自己免疫性脳炎では抗原提示と抗体産生が血液脳関門の内側で起きるので、全身性の抗体疾患より反応が遅れます（ASFA）。</p>
+<h3 id="sec-2-5">置換液 — アルブミンかFFPか</h3>
+<div class="tw"><table>
+<thead><tr><th>置換液</th><th>向く場面</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>5%アルブミン</td><td>凝固障害のない自己抗体疾患（GBS・MG・自己免疫性脳炎・ANCA関連血管炎でDAHなし）。最も多く使われる（アレルギー・TRALI・感染が少ない）</td><td>凝固因子とIgGを含まないので、連日では線溶因子・フィブリノゲンが枯渇する。必要なら血漿・クリオで補う。アルブミンは酸性で、TPE後に代謝性アシドーシスがみられることがある</td></tr>
+<tr><td>FFP（血漿）</td><td>補充が治療になる病態（TTP）、凝固障害がある病態（急性肝不全・DAHを伴う抗GBM病とANCA関連血管炎）、出血リスク・侵襲的手技の前、心肺バイパス直前のHIT、AAGに結合する薬の中毒</td><td>アレルギー・アナフィラキシー様反応、クエン酸負荷による低Ca血症と代謝性アルカローシス（クエン酸1分子から重炭酸3分子）、輸血感染。急性肝不全ではINRを予後指標に使えなくなる</td></tr>
+<tr><td>晶質液（生食など）</td><td>費用とドナー曝露を減らすために一部に混ぜる。過粘稠度症候群</td><td>置換量の30%を超えると低血圧。使うなら交換の最初に入れる</td></tr>
+</tbody></table></div>
+<p>出典は<span class="wl">ASFA・JClinApher2023</span>、<span class="wl">ナラティブレビュー・ICM2022</span>、<span class="wl">総説・JHEPRep2024</span>。収載したメモには、出血傾向がある人にはFFP、元気な人はアルブミンでよいという整理と、交換中に高Na・高血糖になりうるという注意があります（<span class="wl">PE・DFPP・吸着療法</span>）。</p>
+<h3 id="sec-2-6">抗凝固 — クエン酸とヘパリン</h3>
+<p>ASFAの標準はACD-A（クエン酸）です。クエン酸は肝で代謝されるので、肝不全では代謝が遅れ、重い低Ca血症になりやすくなります。全血とACD-Aの比を調整するか、Caを持続投与します（ASFA）。HITなど出血リスクが高い病態ではACD-Aが好まれます。ヘパリンを使う場合はアンチトロンビンが十分に要り、アルブミンだけで置き換えるとヘパリンの効きが落ちえます（ASFA）。膜分離では回路の抗凝固にヘパリン（国内ではナファモスタットも）を使うことが多く、FFP置換ならFFP中のクエン酸による低Ca血症にも注意します。</p>
+<p>ICM 2022の総説では、世界のアフェレーシス登録で手技の73%がクエン酸でした。クエン酸はヘパリンより出血が少ない一方、症候性の低Ca血症が多く、Caの予防投与で防げます。膜分離は血流が多いぶんクエン酸が多く入ります。施行前にイオン化Ca・Mg・Kを測ります。ヘパリンでは、回路で失われる薬と補因子のアンチトロンビンを見込んで量を決めます。どちらも使えなければエポプロステノールもあります（<span class="wl">ナラティブレビュー・ICM2022</span>）。</p>
+<h3 id="sec-2-7">バスキュラーアクセス</h3>
+<p>末梢静脈、中心静脈カテーテル、透析歴があれば動静脈瘻・グラフトも使えます（ASFA）。ICUで膜分離を行うなら、ふつうは透析用ダブルルーメンカテーテルを使います。血小板減少や凝固障害がある患者では、カテーテル留置そのものに出血リスクが伴います（<span class="wl">Review Article・NEJM2025</span>）。</p>
+<h3 id="sec-2-8">合併症</h3>
+<p>主なものは、低血圧・血管迷走神経反応、クエン酸による低Ca血症（口周囲のしびれ・テタニー・不整脈）、FFPのアレルギー反応、凝固因子の枯渇による出血、中心静脈カテーテルの合併症です（ASFA・<span class="wl">総説・AdvSci2026</span>）。GBSでは自律神経障害を合併しうるので、循環血液量の変動に特に注意します（ASFA）。免疫吸着の安全性はTPEと大きく変わりません（ASFA）。</p>
+<p>頻度はICM 2022の総説がまとめています。有害事象は全体で5〜36%で、カテーテル関連感染・気胸・局所出血は0.4〜1.6%です。重症患者では出血が10%未満、カテーテルの機能不全が32%で最多でした。命に関わる合併症（アナフィラキシー様反応・重度の低血圧）はセッションの1〜2%です。膜分離と遠心分離で頻度は同程度です（<span class="wl">ナラティブレビュー・ICM2022</span>）。</p>
+<h3 id="sec-2-9">薬が抜ける — 「TPEの後に投与する」</h3>
+<p>TPEは薬も抜きます。抜けやすいのは、Vdが小さく（0.2 L/kg未満）、蛋白結合率が高く（80%超）、主に血管内にとどまり、内因性クリアランスが落ちている薬です（<span class="wl">ナラティブレビュー・CritCare2026</span>）。透析では遊離型しか抜けないので蛋白結合率の高い薬は抜けませんが、TPEでは結合型ごと抜けます。ここが透析との決定的な違いです。</p>
+<ul><li>抗菌薬の除去率は0.01〜79.4%と幅が広い。多くは小さい（メロペネム1.37〜2.16%、セフェピム2.1〜6.7%、ピペラシリン9%）が、ゲンタマイシン16.6〜60%、バンコマイシン最大48.5%、ミカファンギン・リポソーマルアムホテリシンB 40%の報告がある。内因性クリアランスが大きい薬では上乗せは小さく、メロペネム（約15.5 L/h）に4 Lを2時間で交換するTPEを足しても17.5 L/hにしかならない（同）</li><li>抗てんかん薬では、蛋白結合率の高いカルバマゼピンとクロバザムはPLEXの後に投与する。バルプロ酸はVd 0.1〜0.4 L/kgと小さく蛋白結合率が高いので、低アルブミン血症とPLEXの影響を強く受ける（<span class="wl">実践的総説・ICM2026</span>）</li><li>IVIGやリツキシマブなどの抗体製剤も血漿に分布するので抜ける。TTPではリツキシマブとTPEの間隔を18〜24時間空ける（ASFA）</li><li>時刻の原則（ICM 2022）：静注薬はTPEの直前と施行中を避け、経口薬はTPE前4時間以内を避け、1日1回の薬はTPEの後に入れる。多くの研究は次のTPEまで24〜36時間空けている。連続してTPEを受ける患者では治療域の狭い薬ほどTDMを行い、TPE後の再分布によるリバウンドを考えて採血の時刻を決める</li><li>RRTも要るときは、致死的な電解質異常でRRTを急ぐ場合を除き、原則TPEを先にする（ICM 2022）</li><li>CRP・クレアチニン・ビリルビン・トロポニン・BNP・LDH・凝固検査はTPEで下がり、何時間も続きうる。TPE後のCRP低下を感染の制御と読まない（<span class="wl">ナラティブレビュー・ICM2022</span>）</li></ul>
+<h2 id="sec-3">🧭 適応 — ASFAカテゴリーとICUで出会う疾患</h2>
+<h3 id="sec-3-1">カテゴリーとグレードの読み方</h3>
+<p>ASFAのカテゴリーは「エビデンスの強さ」ではなく「治療上の位置づけ」です（<span class="wl">ASFA・JClinApher2023</span>）。</p>
+<div class="tw"><table>
+<thead><tr><th>カテゴリー</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>第一選択として確立（単独、または他治療と併用）</td></tr>
+<tr><td>II</td><td>第二選択として確立（単独、または他治療と併用）</td></tr>
+<tr><td>III</td><td>最適な役割が未確立。個別に判断する</td></tr>
+<tr><td>IV</td><td>無効または有害を示す／示唆するエビデンスがある。行うなら倫理委員会の承認が望ましい</td></tr>
+</tbody></table></div>
+<p>これにGRADEのグレード（1＝強い推奨、2＝弱い推奨／A＝高、B＝中、C＝低〜非常に低）が重なります。第10版の183適応はカテゴリーI 29件、II 49件、III 102件、IV 3件で、IIIの94%（96件）が弱い推奨（グレード2）です（<span class="wl">ASFA・JClinApher2026</span>）。「カテゴリーI＝強く推奨」と読み替えると誤ります。抗GBM病のDAHはカテゴリーIでもグレード1C、急性肝不全の高用量TPEはカテゴリーIIでもグレード1Aです（同）。</p>
+<h3 id="sec-3-2">TTP — 疑った時点で始める</h3>
+<p>TTPはADAMTS13活性10%未満で、未治療なら死亡率90%です。診断の確定を待たず、疑った時点で4〜8時間以内にTPEを始めます（ASFA I／1A）。院内でADAMTS13を迅速に測れないなら、PLASMICスコアで暫定的に判断します（<span class="wl">エディトリアル・CritCare2018</span>）。標準治療は連日TPE（推定血液量の1〜1.5倍を、血小板正常化の少なくとも2日後まで）＋ステロイド（プレドニゾロン1 mg/kg/日以上）で、リツキシマブとカプラシズマブを加えます（<span class="wl">MAGMAT・ICM2023</span>）。カプラシズマブはHERCULESで血小板正常化を1.5倍早め、TTP関連死亡・再発・血栓塞栓の複合を74%減らしました（ASFA）。硫酸マグネシウムの上乗せは血小板回復を早めませんでした（MAGMAT）。ベースラインが軽症でも重症例と同等に死亡・治療抵抗のリスクがあるので、TTPを疑ったら全例をTPEの開始のためにICUへ入れる、というのが専門家の立場です（MAGMAT）。</p>
+<p>ICUの専門家声明（Nine-i、2019）はさらに具体的です。疑い例も全例ICUへ（suggest）、TPEは血漿輸注より優先して診断から6時間以内に、1日1回、FFPで約60 mL/kg（約1.5倍血漿量）を交換し、血小板15万/µL超が48時間以上続いたら終えます。ADAMTS13の採血はTPE前に非ヘパリン検体で。ステロイドはプレドニゾロン換算1 mg/kg/日を21日（重症はメチルプレドニゾロン1 g×3日）、カプラシズマブは重症で初回から（HERCULES 145例で複合12%対49%、出血は65%対48%）、リツキシマブは再発で必須・重症で初回から（効き始めまで10〜14日）。血小板輸血は致死的出血に限り、CVCは熟練者がエコーガイドで血小板輸血なしで入れます。PLASMIC 6〜7点は感度90%・特異度92%・NPV 98%。PEX＋ステロイド時代の死亡は9〜21%、AKIは58.7%でその42.6%が6か月後にCKD。開始5日目に血小板が戻らず溶血が続けば難治としてTPE 1日2回とステロイドパルスへ（<span class="wl">専門家声明・ICM2019</span>）。</p>
+<h3 id="sec-3-3">ギラン・バレー症候群と重症筋無力症クリーゼ</h3>
+<p>GBSはTPE（I／1A、RCT 21件1874例）と免疫吸着（I／1B）がともに一次治療です。国際RCT（383例）でTPE・IVIG・TPE→IVIGの併用は同等で、Cochraneレビューは発症7日以内のTPE開始を支持しています。IVIG不応後にTPEを足す効果は分かっていません。再燃（5〜10%）には追加TPEが有効です（ASFA）。GBSは診断が遅れやすく、100例の後ろ向き解析では24時間以内に治療を始められたのは半数でした（<span class="wl">ギランバレー症候群の治療開始が遅れる理由</span>）。2019年の総説（Leonhard・Nat Rev Neurol「10ステップ」）では、TPEは合計200〜250 mL/kgの血漿を5回で交換（1回40〜50 mL/kg）、IVIGは0.4 g/kg/日を5日で、両者は同等、併用は単独を上回らず、標準治療を受けても約40%は最初の4週間で改善が見えない（無効の意味ではない）とされます（<span class="wl">ギラン・バレー症候群の治療</span>）。</p>
+<p>重症筋無力症のクリーゼ・急性増悪はI／1Bで、10〜14日で3〜6回行います。TPEとIVIGはおおむね同等で、メタ解析ではTPEは人工呼吸期間を、IVIGは在院日数を短くする傾向があります。MuSK抗体陽性例ではTPEがIVIGより効く可能性があり、抗体陰性でもTPEは効きます（ASFA）。TPEは一回換気量を増やし、呼吸困難の自覚を改善します（<span class="wl">AANEM総説・MuscleNerve2024</span>）。</p>
+<h3 id="sec-3-4">自己免疫性脳炎</h3>
+<p>抗NMDA受容体脳炎はI／1C、LGI1・CASPR2などVGKC複合体抗体関連疾患はII／1Bです（ASFA）。一次治療はメチルプレドニゾロン1 g/日×3〜5日、IVIG総量2 g/kg、またはTPE 5〜7回を10〜14日で隔日に行います。重症例ではステロイド＋（IVIGかTPE）の併用開始がカナダのコンセンサスで推奨され、急速進行・重い自律神経障害・難治性てんかん重積・中枢性低換気ではTPEを優先しうるとされます。重症例では5〜10日で二次治療（リツキシマブ・シクロホスファミド）へ上げます（<span class="wl">総説・AdvSci2026</span>）。脳波でextreme delta brushが見えたら、免疫療法を早く強くする根拠になります（<span class="wl">聖路加からの症例報告・QJM2026</span>）。</p>
+<h3 id="sec-3-5">ANCA関連血管炎・抗GBM病・びまん性肺胞出血</h3>
+<p>ANCA関連血管炎（MPA・GPA）は、第9版でCrの値やDAHの有無にかかわらずすべてカテゴリーIII（1B）になりました。最大のRCTであるPEXIVAS（704例）が、12か月の末期腎不全・死亡の複合でTPEの上乗せ効果を示せなかったためです。副次解析ではCr 5.7 mg/dL以上やDAH合併例でTPE群が有利な傾向がありますが、信頼区間は広いままです。米国リウマチ学会はDAHへのルーチンTPEも推奨しません（ASFA）。</p>
+<p>第10版は、腎機能の高度の障害か急な悪化か透析を要する患者、DAH、難治の患者に限ってカテゴリーII（1B）に戻しました。PEXIVASの事後解析でTPEを足すと最初の数週の腎機能の回復が早く、999例のメタ解析では12か月の末期腎不全が相対で42%減ったためです（12か月の重い感染は増えた）。KDIGO 2024もこの3つの場面でTPEを考えるとしています。委員会の投票はII 11票、III 1票、棄権1でした（<span class="wl">ASFA・JClinApher2026</span>）。</p>
+<p>抗GBM病は扱いが違います。DAHあり（I／1C）と透析非依存（I／1B）はカテゴリーIで、TPE＋シクロホスファミド＋ステロイドを早く始めることが生命と腎の予後を左右します。DAHは90%が反応するので、低い閾値で始めます。初診時Cr 5.7 mg/dL以上・透析依存でDAHがなければIII／2Bです。ANCAとの二重陽性（30〜40%）は再発しやすく経過も重くなります（ASFA）。原因の見えないARDSでは、抗GBM病は「永続的な腎機能喪失を防ぐために緊急の免疫抑制と血漿交換が要る」見逃せない鑑別です（<span class="wl">What's New・ICM2026</span>）。</p>
+<p>DAHは喀血が3人に1人で欠けるので、喀血がなくても貧血・びまん性陰影・低酸素がそろえば疑います。治療の骨格はステロイド＋免疫抑制で、ANCA関連血管炎・Goodpasture症候群では早期のTPEが選択肢になります（<span class="wl">総説・Chest2010</span>）。産褥3日目の大量喀血が血管炎の初発症状で、ステロイド＋TPEで23日目に退院した症例もあります（<span class="wl">症例報告・IJOA2018</span>）。ただしこのDAHの総説は2010年でPEXIVAS以前です。今はANCA関連のDAHにTPEを「ルーチンには行わない」前提で、出血と腎障害の重さから個別に判断します。</p>
+<h3 id="sec-3-6">急性肝不全とACLF — 高用量血漿交換</h3>
+<p>急性肝不全では、TPEが現行ガイドラインで唯一推奨される肝補助療法です。解毒と免疫調節の両方の作用をもち、自然回復か移植へのブリッジとして、あるいは移植が禁忌のときに使います（<span class="wl">総説・JHEPRep2024</span>）。</p>
+<div class="tw"><table>
+<thead><tr><th>試験</th><th>方法</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>Larsen 2016（RCT 183例）</td><td>高用量TPE（1回8〜12 L、血漿量の約3倍）</td><td>入院中の生存58.7%対47.8%。移植を受けた患者では差がなく、受けなかった患者で高かった</td></tr>
+<tr><td>Maiwall 2022（RCT）</td><td>標準量TPE（SVPE）</td><td>21日移植なし生存75%対45%。炎症性メディエーターとDAMPsが減少</td></tr>
+</tbody></table></div>
+<p>出典は<span class="wl">ASFA・JClinApher2023</span>と<span class="wl">パイロットRCT・AlimentPharmacolTher2026</span>。ASFAは高用量TPEをI／1A、通常量をIII／2Bとしています。近年は1.5〜2倍の低用量でも有害事象が少なく有効性が示唆されていますが、高用量との直接比較は限られます（JHEPRep2024）。TPEは短期生存を改善しますが全生存は改善しない、という整理も同じです（<span class="wl">ナラティブレビュー・WorldJCritCareMed2026</span>）。</p>
+<p>脳浮腫を伴うALF 90例のパイロットRCTでは、標準量TPEに入室12時間以内のCRRTを重ねても28日生存（ITT）は変わりませんでしたが、最初の7日間の死亡は少なくなりました（HR 0.12）。TPEは大きな分子を、CRRTはアンモニアなどの小分子を除くので、両者は相補的と考えられています（<span class="wl">パイロットRCT・AlimentPharmacolTher2026</span>）。</p>
+<p>SCCMのガイドライン第2部（2023）は、TPEの位置づけをもう少し控えめに書いています。アンモニア150 µmol/L超の重症ALFに「使えるなら血漿交換を使う」ことを提案しました（conditional、low）。アンモニア除去の第一選択はCRRTで、AKIが無くても使われることが多い、という前提の上での追加です。根拠の高用量TPEのRCT（92例対90例）は移植なし生存を改善しましたが、主に動脈圧の改善と昇圧薬の減量によるもので、メタ解析では全体の死亡に差がありませんでした（RR 0.79、95%CI 0.58〜1.08）。体外式肝補助は「使っても使わなくてもよい」（conditional、very low）とされています（<span class="wl">ガイドライン・CCM2023</span>）。</p>
+<p>ACLFでは評価が割れます。京都コンセンサスは「TPEは肝移植への橋渡しとして実施しうる」（LoE Moderate・推奨Strong）とし、MARSを含む人工肝補助は推奨しません（<span class="wl">HepatolInt2025</span>）。APASL 2019も「有望なブリッジ療法」としますがエビデンスの質は低い（1, C）とし、ウィルソン病とステロイドに不適な自己免疫性肝疾患の重症フレアでは特異的治療として考慮しうるとしています（<span class="wl">ガイドライン・HepatolInt2019</span>）。ICM 2023は「役割は検証中」とし、APACHE第III相試験の結果を待つ立場です（<span class="wl">ICM2023</span>）。ASFAはACLFに独立した推奨を与えていません。</p>
+<h3 id="sec-3-7">敗血症・敗血症性ショック — まだ研究段階</h3>
+<p>理屈は、炎症性メディエーターと抗線溶因子を除き、ADAMTS13と抗凝固蛋白を補うことです。ASFA第10版は、敗血症の多臓器不全をIII／2B、血小板減少を伴う多臓器不全（TAMOF）をII／2Bに分けました。TAMOFは炎症でADAMTS13が抑えられて微小血栓が広がる型で、根拠は主に小児の観察研究です。分けるかどうかは委員会の投票で決まりました（<span class="wl">ASFA・JClinApher2026</span>）。第9版はIII／2Aで、観察研究は歴史対照と比べた生存改善（60〜87%対20〜40%）を示しますが、RCTの結果は一貫しません。最大のRCT（Busund 2002）の28日死亡33%対54%は、交絡を調整するとp=0.07に消えました（<span class="wl">ASFA・JClinApher2023</span>）。</p>
+<p>SSC 2026は、血液吸着・高用量血液濾過・血漿交換をまとめて「用いないことを提案」（条件付き・確実性very low）としました。血漿交換4 RCTでは短期死亡のRR 0.64（95%CI 0.46〜0.89、low）と下がる方向のシグナルがありますが、最も効果の大きい初期の試験は20年以上前のもので、長期死亡では利益が消える手法が多いためです（<span class="wl">SSC2026・CCM2026</span>）。敗血症関連DICでは、TPEが28日累積生存を上げたRCT（Weng 2021、112例）と、高用量ノルアドレナリンを要する早期敗血症性ショックで凝固の不均衡を和らげた研究（Stahl 2020、31例）があります（<span class="wl">レビュー・ICM2023</span>）。表現型で治療を選ぶ立場からは、マクロファージ活性化様症候群（フェリチン4,420 ng/mL超）や免疫血栓症・TAMOFが、TPEを試す候補として挙がっています（<span class="wl">総説・JIntensiveCare2026</span>）。結論はEXCHANGE-2などの多施設RCT待ちです。</p>
+<h3 id="sec-3-8">その他の適応 — 中毒・過粘稠度・甲状腺クリーゼ・HITなど</h3>
+<ul><li><strong>薬物中毒</strong>：TPEを考えるのは蛋白結合率80%超・Vd 0.2 L/kg未満の薬に限られる（III／2C）。透析・血液吸着が主体のEXTRIPと役割を分ける。α1酸性糖蛋白（AAG）に強く結合する薬（イミプラミン・プロプラノロール・クロルプロマジンなど）は置換液を血漿にする。アマトキシン系キノコ中毒は曝露24〜48時間以内の早期開始で死亡が少ない（II／2C）（ASFA）</li><li><strong>過粘稠度症候群</strong>：Waldenströmマクログロブリン血症（IgM）や多発性骨髄腫（IgA・IgG3）の眼底出血・意識障害。症候性ならI／1Bで、1回で粘稠度が20〜30%下がる。基礎疾患は治らないので化学療法を速やかに始める（ASFA）</li><li><strong>甲状腺クリーゼ</strong>：ASFA II。従来治療が効かない、肝不全などでチオナミドが使えない、チオナミドで無顆粒球症などの重い副作用が出た、急いで術前に安定させたい、の4場面で考慮する（<span class="wl">総説・JCEM2026</span>）。全体は <span class="wl">甲状腺クリーゼ</span></li><li><strong>HIT</strong>：主役はヘパリン中止と治療用量の非ヘパリン抗凝固薬。TPEは重症例の初期治療・難治例・未分画ヘパリンを避けられない緊急の心臓血管外科手術の術前に限る（III／2C）（ASFA・<span class="wl">4Tスコア・Clinical Practice・NEJM2015</span>）</li><li><strong>免疫チェックポイント阻害薬の重い有害事象</strong>：TPEは第9版で新設されたIII（第10版でIII／2C。体外光化学療法もIII／2Cで加わった）。ステロイド以外の選択肢の1つ（<span class="wl">ICM2025</span>）</li><li><strong>造血幹細胞移植後TMA</strong>：III／2C。TTPの原理の外挿にすぎず、82例の症例集積で奏効52%でも最終生存20%（ASFA）</li><li><strong>高トリグリセリド血症性膵炎</strong>：III。TPEは通常1回でよく、TGは約67%下がるが、転帰への影響は不明。インスリン静注もリポ蛋白リパーゼを活性化してTGを下げるが、同じく転帰への影響は不明（<span class="wl">BMJ2020</span>）。ICM 2022は1〜1.5 TPVを連日1〜3日としている</li><li><strong>HBV関連クリオグロブリン血症性血管炎</strong>：KDIGOは、症状のある血管炎でクリオグロブリン500 mg/dL超ならTPEを試すよう勧める（Evernote旧アーカイブのCJASN 2022「Acute Kidney Injury in Patients with Liver Disease」より。論文サマリーは未作成）</li><li><strong>抗MDA5抗体陽性皮膚筋炎の急速進行性間質性肺炎</strong>：併用免疫抑制で抵抗性のとき、IVIGとTPEが生存の改善と関連したという報告がある（Evernote旧アーカイブのJ Clin Med 2024「The Management of Interstitial Lung Disease in the ICU」より。論文サマリーは未作成）</li></ul>
+<h2 id="sec-4">🛠️ 実際の処方と管理</h2>
+<h3 id="sec-4-1">依頼の前に — 6項目のチェックリスト</h3>
+<p>ASFAのTable 7は、そのまま依頼メモの骨格になります（<span class="wl">ASFA・JClinApher2023</span>）。</p>
+<ol><li>適応の妥当性：診断・重症度・その疾患のカテゴリーとグレード</li><li>併存疾患・併用薬への影響</li><li>技術的事項：抗凝固の種類・置換液・バスキュラーアクセス・処理量</li><li>施行計画：回数・頻度</li><li>終了の基準：臨床と検査で何を見て止めるか</li><li>タイミングと場所：緊急か準緊急か待機か、ICUで行うか</li></ol>
+<p>ASFAは緊急度と実施場所を規定していないので、「今すぐ始めるか」は疾患ごとの記述（TTPは4〜8時間以内、抗GBM病のDAHは低い閾値で、GBSは発症7日以内）から読み取ります（同）。</p>
+<h3 id="sec-4-2">1回の処方を組み立てる</h3>
+<ul><li>推定血漿量を計算し、1.0〜1.5倍を交換量にする（急性肝不全の高用量TPEは別格で1回8〜12 L）</li><li>置換液を決める：凝固障害・補充が要る病態はFFP、それ以外はアルブミン。連日アルブミンならフィブリノゲンを追う</li><li>抗凝固を決める：クエン酸ならイオン化Caを測り、肝不全ではCa持続投与を前提にする</li><li>回数と間隔を決める：疾患ごとの目安（表1）に沿い、終了基準を最初に書いておく</li><li>並行する免疫抑制を決める：TPEだけでは抗体産生は止まらない</li></ul>
+<h3 id="sec-4-3">TPEの日の薬</h3>
+<ul><li>抗菌薬はTPE中に落とさない。アミノグリコシドは時間が近ければTPEの前に投与し、ピークと初期分布の時間を取ってから始める。βラクタムは大きな除去が予想されるときだけTPE後の追加を個別に考える。バンコマイシンはTPEの前後でTDMを取り、TPE後の値で次の量を決める。いずれもエビデンスに基づく推奨ではなく専門家見解（<span class="wl">ナラティブレビュー・CritCare2026</span>）</li><li>敗血症の初回抗菌薬はTPEのために遅らせない。TPEの準備時間が分布の時間になることはあるが、それに頼ってよいという根拠はない（同）</li><li>抗てんかん薬のカルバマゼピン・クロバザムはTPEの後に投与し、バルプロ酸は濃度を測る（<span class="wl">実践的総説・ICM2026</span>）</li><li>そのほかの薬も「Vdが小さく蛋白結合率が高いか」で当たりを付け、原則はTPEの後に投与する。RRTやECMOを併用していれば、クリアランスはさらに変わる（<span class="wl">総説・JIntensiveMed2024</span>）</li></ul>
+<h3 id="sec-4-4">モニタリングと終了</h3>
+<ul><li>施行中：血圧と心拍、イオン化Ca、アレルギー症状。GBSでは自律神経障害による血圧の変動</li><li>施行後：フィブリノゲン・血小板・凝固（アルブミン置換の連日では特に）、電解質、血糖</li><li>終了：疾患ごとの基準で決める。TTPは血小板15万以上とLDH正常が2〜3日続くまで、抗GBM病は抗体が消えるまで最低10〜20日（ASFA）。急性肝不全ではFFPでINRが動くので、INRで回復を判断しない（<span class="wl">総説・JHEPRep2024</span>）</li></ul>
+<h2 id="sec-5">⚠️ 落とし穴</h2>
+<div class="call warning"><span class="lab">⚠ 注意</span>
+<p>よくある失敗</p>
+<ul><li><mark class="hl">TTPを「敗血症性DICだろう」と数日見てしまう</mark>。凝固と血圧でDICとTMAを分け、TMAならADAMTS13の結果を待たずにTPEを始める（<span class="wl">エディトリアル・CritCare2018</span>）</li><li><mark class="hl">TPEの直後に抗菌薬や抗てんかん薬を投与し忘れる、あるいはTPE中に落として半分捨てる</mark>。投与時刻とTPE開始時刻を1行に並べて確認する</li><li>カテゴリーだけを見て「カテゴリーIだから強い根拠がある」と考える。グレードも必ず見る</li><li>ANCA関連血管炎にPEXIVAS以前の感覚でTPEをルーチンに足す。第10版でIIに戻ったのは、腎機能の高度の障害か透析、DAH、難治に限られる</li><li>連日アルブミン置換でフィブリノゲンが落ちたまま、DAHや術後の出血に気づくのが遅れる</li><li>肝不全でクエン酸を使い、低Ca血症で不整脈やテタニーを起こす</li><li>交換量が少なすぎる。1.0倍未満の処方は珍しくないが、除去は大きく落ちる</li><li>IVIGを入れた直後にTPEを行い、IVIGを捨ててしまう</li><li>急性肝不全でTPE後のINRの改善を「肝が回復した」と読む</li><li>TPEだけで終わり、免疫抑制を並行しない。抗体は血管外から戻り、産生も続く</li></ul>
+</div>
+<h2 id="sec-6">🕳️ 収載文献に材料が薄いところ</h2>
+<ul><li>重症筋無力症クリーゼの急性期管理を主題にした論文サマリーがない（ASFAの記述に頼っている）。GBSは<span class="wl">ギラン・バレー症候群の治療</span>（Wiki層・Leonhard 2019）で補った</li><li>高トリグリセリド血症性膵炎は<span class="wl">BMJ2020</span>（Wiki層のメモ）だけで、TPEとインスリンを比べたRCTのノートはない</li><li>PEXIVAS本体と、そのDAHサブグループのノートがない（PDFも手元にない）</li><li>急性肝不全のLarsen 2016とMaiwall 2022の原著ノートがない（総説経由で引いている。PDFも手元にない）</li><li>膜分離と遠心分離、クエン酸とヘパリン、置換液の比較はICM 2022の総説で補ったが、比較の一次資料（同総説の補足表）はPDFに含まれず未確認。ナファモスタットを扱った文献はない</li><li>敗血症のEXCHANGE-2など進行中のRCTは、結果が出たら取り込む。Kuklin 2024（Crit Care、敗血症へのTPEと短期死亡のSR・MA）はPDFが手元になく未作成</li><li>推定血漿量の式（Nadler式など）そのものを載せた文献のノートはない。本文の「70 mL/kg×（1−Hct）」は教科書的な目安</li></ul>
+<h2 id="sec-7">🏥 院内で決まっていること</h2>
+<div class="call example"><span class="lab">聖路加ICUでの実践</span>
+<p>当院の運用（2026-10-09 本人確認）</p>
+<ul><li><strong>方式と担当</strong>：膜分離。<mark class="hl">腎臓内科が回す</mark></li><li><strong>抗凝固</strong>：ヘパリン</li><li><strong>置換液</strong>：疾患で使い分ける（TTP・肝不全・出血リスクなどは FFP、それ以外はアルブミンが基本。量の決め方は個別）</li><li>未確認：HD・CHD の直列併用を今も行っているか、TPE の日の薬（抗菌薬・抗てんかん薬）の時刻の決まり</li></ul>
+</div>
+<div class="call note"><span class="lab">question</span>
+<p>確認前のメモ（経緯） 材料の中に、当院のTPEの運用を定めた文書は見つからなかった。手がかりは次の2つだけで、どちらも正本ではない。</p>
+<ul><li>2015年のEvernoteメモ（iPhone「血漿交換（PE）」）：FFPで交換するとクエン酸が蓄積してCaが下がるので、HD・CHDをPEに直列でつなぎ、同時にクエン酸を除去する。必要FFPは「1単位/kgくらい？」と疑問形</li><li><span class="wl">ナラティブレビュー・CritCare2026</span> の示唆欄にある「当院のTPEは膜分離・FFP置換が多い」という記述（出どころ未確認）</li></ul>
+<p>確認したいこと：①分離方式（膜分離か遠心分離か、誰が回すか＝ICUか腎臓内科か輸血部か）②抗凝固（ヘパリン・ナファモスタット・クエン酸のどれか）③置換液の既定（アルブミンかFFPか、FFP量の決め方）④HD・CHDの直列併用を今も行っているか ⑤TPEの日の薬（抗菌薬・抗てんかん薬）の時刻の決まりがあるか</p>
+</div>
+<h2 id="sec-8">📌 まずこの5本</h2>
+<ol><li><span class="wl">ASFA・JClinApher2026</span> — 適応を判断するたびに開く（処理量と回数の詳しい表は第9版のノート）</li><li><span class="wl">ナラティブレビュー・CritCare2026</span> — 「何が抜けるか」の物理が分かる</li><li><span class="wl">エディトリアル・CritCare2018</span> — 最も急ぐ適応（TTP）を見逃さない</li><li><span class="wl">総説・JHEPRep2024</span> — 肝補助としてのTPE</li><li><span class="wl">SSC2026・CCM2026</span> — 敗血症へのTPEがなぜまだ標準でないか</li></ol>
+</div>
+<footer class="foot">
+  本ページは原論文の要約・解説です。数値は原論文から転記していますが、引用の際は必ず原論文（上記DOI）をご確認ください。<br>
+  作成：聖路加国際病院 集中治療科。
+</footer>
+</div>
+<button class="pdf-btn" onclick="window.print()" title="印刷ダイアログで「PDF に保存」を選ぶ">📄 PDF</button>
+<div class="lb" id="lb" role="dialog" aria-label="図の拡大表示"><span class="lbx" title="閉じる（Esc）">×</span><img alt=""><div class="lbcap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'); if(!lb) return;
+  var im=lb.querySelector('img'), cap=lb.querySelector('.lbcap');
+  function close(){lb.classList.remove('on','full'); im.removeAttribute('src'); document.body.style.overflow='';}
+  function open(src,text){im.src=src; cap.textContent=text||''; lb.classList.add('on'); lb.classList.remove('full'); document.body.style.overflow='hidden';}
+  document.querySelectorAll('.jc figure.origfig img, .jc img.flow').forEach(function(el){
+    el.addEventListener('click',function(){
+      var fc=el.closest('figure'); var t=fc&&fc.querySelector('figcaption')?fc.querySelector('figcaption').textContent:(el.alt||'');
+      open(el.currentSrc||el.src, t+'　（クリックで原寸⇄全体表示、背景クリックか Esc で閉じる）');
+    });
+  });
+  im.addEventListener('click',function(e){e.stopPropagation(); lb.classList.toggle('full');});
+  lb.addEventListener('click',function(e){ if(e.target!==im) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('on')) close(); });
+})();
+if(location.hash==='#pdf'){window.addEventListener('load',function(){setTimeout(function(){window.print();},500);});}
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('.jc .toc'); if(!nav) return;
+  var root=document.documentElement, body=document.body;
+  if(location.hash==='#pdf') root.classList.add('pdfmode');
+  var btn=document.querySelector('.toc-btn'), scrim=document.querySelector('.toc-scrim');
+  function setOpen(on){ body.classList.toggle('toc-open',on); if(btn) btn.setAttribute('aria-expanded',on?'true':'false'); }
+  if(btn) btn.addEventListener('click',function(){ setOpen(!body.classList.contains('toc-open')); });
+  if(scrim) scrim.addEventListener('click',function(){ setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  links.forEach(function(a){ a.addEventListener('click',function(){ if(window.innerWidth<900) setOpen(false); }); });
+  var heads=links.map(function(a){ return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  var cur=-1, ticking=false;
+  function spy(){
+    ticking=false;
+    var y=Math.min(160, window.innerHeight*0.3), k=-1;
+    for(var i=0;i<heads.length;i++){ if(heads[i] && heads[i].getBoundingClientRect().top<=y) k=i; else if(heads[i]) break; }
+    if(k<0) k=0;
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) k=heads.length-1;
+    if(k===cur) return; cur=k;
+    links.forEach(function(a){ a.classList.remove('active'); });
+    [].forEach.call(nav.querySelectorAll('li.open'),function(li){ li.classList.remove('open'); });
+    var a=links[k]; if(!a) return;
+    a.classList.add('active');
+    var top=a.closest('li.t2'); if(top) top.classList.add('open');
+    var r=a.getBoundingClientRect(), nr=nav.getBoundingClientRect();
+    if(r.top<nr.top+40 || r.bottom>nr.bottom-40) nav.scrollTop += (r.top-nr.top) - nav.clientHeight/3;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(spy); } },{passive:true});
+  window.addEventListener('resize',function(){ cur=-1; spy(); });
+  spy();
+})();
+</script>
+</body>
+</html>
